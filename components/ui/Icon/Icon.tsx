@@ -18,6 +18,7 @@ import {
   Search,
   Star,
   Trash2,
+  User,
   X,
   type LucideIcon,
 } from "lucide-react";
@@ -44,6 +45,7 @@ const icons = {
   "pencil": Pencil,
   "trash-2": Trash2,
   "loader-circle": LoaderCircle,
+  "user": User,
 } satisfies Record<string, LucideIcon>;
 
 export type IconName = keyof typeof icons;

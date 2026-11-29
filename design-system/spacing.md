@@ -36,9 +36,18 @@ Every fixed size in the UI is listed here. A size that isn't in this table is of
 | --- | --- | --- |
 | App bar | `h-16` | 64 |
 | Buttons and inputs | `h-9` | 36 |
+| Icon-only buttons | `size-9` | 36 |
 | Small buttons (mobile) | `h-8` | 32 |
+| Small icon-only buttons (pagination) | `size-8` | 32 |
+| Textarea (job description) | `h-55` | 220 |
 | Menu items | `h-8` | 32 |
+| Status badge, tag | `h-6` | 24 |
+| Tag, small | `h-5` | 20 |
+| Table header | `h-10` | 40 |
 | Table rows | `h-16` | 64 (truncate with an ellipsis) |
+| Calendar day / nav button | `size-9` / `size-8` | 36 / 32 |
+| Avatar, default / small | `size-9` / `size-7` | 36 / 28 |
+| Logo mark, small / medium | `size-9` / `size-10` | 36 / 40 |
 | Primary button minimum width | `min-w-24` | 96 (label swaps don't shift the footer) |
 | Toast width | `w-72` | 288 |
 | Skeleton bar height | `h-2.5` | 10 |

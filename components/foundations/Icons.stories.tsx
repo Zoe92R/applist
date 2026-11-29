@@ -67,14 +67,14 @@ export const FilledExceptions: Story = {
 export const Gallery: Story = {
   render: () => (
     <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-3">
-      {iconNames.map((n) => (
+      {iconNames.map((iconName) => (
         <div
-          key={n}
+          key={iconName}
           className="flex flex-col items-center gap-2 rounded-lg bg-white px-3 py-4 shadow-xs ring-1 ring-neutral-900/5"
         >
-          <Icon name={n} size="md" />
-          <span className="text-xs font-medium text-neutral-900">{n}</span>
-          <span className="text-center text-xs text-neutral-500">{usage[n]}</span>
+          <Icon name={iconName} size="md" />
+          <span className="text-xs font-medium text-neutral-900">{iconName}</span>
+          <span className="text-center text-xs text-neutral-500">{usage[iconName]}</span>
         </div>
       ))}
     </div>
@@ -84,10 +84,10 @@ export const Gallery: Story = {
 export const Sizes: Story = {
   render: () => (
     <div className="flex items-end gap-6 text-neutral-600">
-      {(["sm", "md"] as const).map((s) => (
-        <div key={s} className="flex flex-col items-center gap-2">
-          <Icon name="plus" size={s} />
-          <span className="text-xs">{s}</span>
+      {(["sm", "md"] as const).map((size) => (
+        <div key={size} className="flex flex-col items-center gap-2">
+          <Icon name="plus" size={size} />
+          <span className="text-xs">{size}</span>
         </div>
       ))}
     </div>
