@@ -23,7 +23,7 @@ const hoverVariants: Record<ButtonVariant, string> = {
 
 export const buttonSizes: Record<ButtonSize, string> = {
   default: "h-9 px-3",
-  small: "relative h-8 px-2.5 after:absolute after:inset-x-0 after:-inset-y-1.5",
+  small: "relative h-8 px-3 after:absolute after:inset-x-0 after:-inset-y-1.5",
 };
 
 const leadingIconPadding: Record<ButtonSize, string> = { default: "pl-2.5", small: "pl-2" };

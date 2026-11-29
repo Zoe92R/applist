@@ -20,20 +20,20 @@ const styles: Style[] = [
 function TypographyScale() {
   return (
     <div className="rounded-lg bg-white px-6 py-2 shadow-xs ring-1 ring-neutral-900/5">
-      {styles.map((s) => (
+      {styles.map((style) => (
         <div
-          key={s.name}
+          key={style.name}
           className="grid grid-cols-1 items-baseline gap-2 border-b border-neutral-200 py-3 last:border-0 sm:grid-cols-3 sm:gap-6"
         >
           <div>
-            <p className="text-xs font-medium text-neutral-900">{s.name}</p>
-            <p className="mt-1 font-mono text-xs text-neutral-500">{s.classes}</p>
-            <p className="mt-1 text-xs text-neutral-500">{s.use}</p>
+            <p className="text-xs font-medium text-neutral-900">{style.name}</p>
+            <p className="mt-1 font-mono text-xs text-neutral-500">{style.classes}</p>
+            <p className="mt-1 text-xs text-neutral-500">{style.use}</p>
           </div>
-          {s.render ? (
-            <div className="sm:col-span-2">{s.render}</div>
+          {style.render ? (
+            <div className="sm:col-span-2">{style.render}</div>
           ) : (
-            <p className={`${s.classes} sm:col-span-2`}>{s.sample}</p>
+            <p className={`${style.classes} sm:col-span-2`}>{style.sample}</p>
           )}
         </div>
       ))}

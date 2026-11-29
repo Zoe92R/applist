@@ -11,7 +11,7 @@ const firstLetter = (word: string) => word.match(/\p{L}/u)?.[0] ?? "";
 
 /** Initials from the name, else the first letter of the email, else "" (Avatar then shows a user icon). */
 export function getInitials(name?: string | null, email?: string | null): string {
-  const words = (name ?? "").trim().split(/\s+/).filter((w) => firstLetter(w));
+  const words = (name ?? "").trim().split(/\s+/).filter((word) => firstLetter(word));
   if (words.length > 0) {
     const first = firstLetter(words[0]);
     const last = words.length > 1 ? firstLetter(words[words.length - 1]) : "";
