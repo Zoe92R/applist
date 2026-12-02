@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useState } from "react";
 import type { ChangeEvent, TextareaHTMLAttributes } from "react";
 import { controlBase, FieldError, FieldLabel, type FieldProps } from "@/components/ui/Field/Field";
 
@@ -19,37 +19,20 @@ export function Textarea({
   ...props
 }: TextareaProps) {
   const errorId = useId();
+  // Only needed to count characters when the textarea is uncontrolled.
   const [inner, setInner] = useState(String(defaultValue ?? ""));
-  const [overLimit, setOverLimit] = useState(false);
   const length = String(value ?? inner).length;
+  const atLimit = maxLength !== undefined && length >= maxLength;
 
   const counter =
     maxLength !== undefined
       ? `${length.toLocaleString("en-US")} / ${maxLength.toLocaleString("en-US")}`
       : null;
   const message =
-    error ?? (overLimit ? "Character limit reached. Shorten the text to add more." : undefined);
-
-  const textareaRef = useRef<HTMLTextAreaElement>(null);
-  useEffect(() => {
-    const textarea = textareaRef.current;
-    if (!textarea || maxLength === undefined) return;
-    const onBeforeInput = (event: InputEvent) => {
-      if (!event.inputType.startsWith("insert")) return;
-      const inserted =
-        event.data ??
-        event.dataTransfer?.getData("text") ??
-        (event.inputType === "insertLineBreak" ? "\n" : "");
-      const selected = textarea.selectionEnd - textarea.selectionStart;
-      if (textarea.value.length - selected + inserted.length > maxLength) setOverLimit(true);
-    };
-    textarea.addEventListener("beforeinput", onBeforeInput);
-    return () => textarea.removeEventListener("beforeinput", onBeforeInput);
-  }, [maxLength]);
+    error ?? (atLimit ? "Character limit reached. Shorten the text to add more." : undefined);
 
   function handleChange(event: ChangeEvent<HTMLTextAreaElement>) {
     setInner(event.target.value);
-    if (maxLength !== undefined && event.target.value.length < maxLength) setOverLimit(false);
     onChange?.(event);
   }
 
@@ -58,7 +41,6 @@ export function Textarea({
       <FieldLabel label={label} optional={optional}>
         <textarea
           {...props}
-          ref={textareaRef}
           maxLength={maxLength}
           value={value}
           defaultValue={defaultValue}

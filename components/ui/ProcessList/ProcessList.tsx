@@ -20,7 +20,7 @@ export function stepStates(steps: ProcessStep[]): StepState[] {
   );
 }
 
-const row = "flex min-h-6.5 items-center gap-2 text-sm";
+const row = "flex min-h-6 items-center gap-2 text-sm";
 
 const states: Record<StepState, { text: string; dot: string; label: string }> = {
   [StepState.Done]: { text: "text-neutral-600", dot: "bg-success-700", label: "completed" },
@@ -40,7 +40,7 @@ export type ProcessListProps = {
 export function ProcessList({ steps, className = "" }: ProcessListProps) {
   const stepState = stepStates(steps);
   return (
-    <ol className={cn("flex flex-col gap-0.5", className)}>
+    <ol className={cn("flex flex-col gap-1", className)}>
       {steps.map((step, i) => {
         const style = states[stepState[i]];
         return (
