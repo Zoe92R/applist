@@ -1,15 +1,15 @@
 "use client";
 
+import * as CheckboxPrimitive from "@radix-ui/react-checkbox";
 import { useId, useState } from "react";
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/components/ui/cn";
 import { FieldError, FieldLabelText } from "@/components/ui/Field/Field";
 
-// Source: Applyst design system, Checkbox.
-// A 16px box: on is primary with a white check, off is a white box with a grey edge.
-
 const row =
-  "group inline-flex cursor-pointer items-center gap-2 rounded-sm text-left text-sm text-neutral-900 disabled:cursor-default disabled:text-neutral-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600";
+  "group inline-flex cursor-pointer items-center gap-2 text-left text-sm text-neutral-900 has-disabled:cursor-default has-disabled:text-neutral-500";
+const control =
+  "group inline-flex shrink-0 cursor-pointer rounded-sm disabled:cursor-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600";
 const box =
   "inline-flex size-4 shrink-0 items-center justify-center rounded-sm transition-colors duration-75";
 const boxStates = {
@@ -19,27 +19,7 @@ const boxStates = {
   offDisabled: "bg-neutral-100 outline-1 -outline-offset-1 outline-neutral-300",
 } as const;
 
-export type CheckboxProps = Omit<
-  ButtonHTMLAttributes<HTMLButtonElement>,
-  "children" | "role" | "onChange"
-> & {
-  checked: boolean;
-  onCheckedChange?: (checked: boolean) => void;
-  label?: ReactNode;
-  role?: "checkbox" | "menuitemcheckbox";
-};
-
-export function Checkbox({
-  checked,
-  onCheckedChange,
-  label,
-  role = "checkbox",
-  disabled,
-  className = "",
-  onClick,
-  type = "button",
-  ...props
-}: CheckboxProps) {
+export function CheckboxBox({ checked, disabled }: { checked: boolean; disabled?: boolean }) {
   const state = checked
     ? disabled
       ? boxStates.onDisabled
@@ -49,36 +29,60 @@ export function Checkbox({
       : boxStates.off;
 
   return (
-    <button
-      type={type}
-      role={role}
-      aria-checked={checked}
+    <span className={`${box} ${state}`}>
+      {checked && (
+        <svg
+          className="size-3 shrink-0"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={3}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5 12.5l4.5 4.5L19 7.5" />
+        </svg>
+      )}
+    </span>
+  );
+}
+
+export type CheckboxProps = Omit<
+  ComponentProps<typeof CheckboxPrimitive.Root>,
+  "checked" | "defaultChecked" | "onCheckedChange" | "children" | "asChild"
+> & {
+  checked: boolean;
+  onCheckedChange?: (checked: boolean) => void;
+  label?: ReactNode;
+};
+
+export function Checkbox({
+  checked,
+  onCheckedChange,
+  label,
+  disabled,
+  className = "",
+  ...props
+}: CheckboxProps) {
+  const box = (
+    <CheckboxPrimitive.Root
+      checked={checked}
+      onCheckedChange={(next) => onCheckedChange?.(next === true)}
       disabled={disabled}
-      onClick={(event) => {
-        onClick?.(event);
-        if (!event.defaultPrevented) onCheckedChange?.(!checked);
-      }}
-      className={cn(row, className)}
+      className={label ? control : cn(control, className)}
       {...props}
     >
-      <span className={`${box} ${state}`}>
-        {checked && (
-          <svg
-            className="size-3 shrink-0"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={3}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M5 12.5l4.5 4.5L19 7.5" />
-          </svg>
-        )}
-      </span>
+      <CheckboxBox checked={checked} disabled={disabled} />
+    </CheckboxPrimitive.Root>
+  );
+
+  if (!label) return box;
+  return (
+    <label className={cn(row, className)}>
+      {box}
       {label}
-    </button>
+    </label>
   );
 }
 

@@ -7,11 +7,11 @@ import { Tooltip } from "@/components/ui/Tooltip/Tooltip";
 export type TagSize = "default" | "small";
 
 const pill =
-  "inline-flex items-center rounded-md bg-white px-1.5 text-xs font-medium whitespace-nowrap text-neutral-700 border border-neutral-300";
-const pillSizes: Record<TagSize, string> = { default: "h-5.5", small: "h-5" };
+  "inline-flex items-center rounded-md bg-white px-2 text-xs font-medium whitespace-nowrap text-neutral-700 border border-neutral-300";
+const pillSizes: Record<TagSize, string> = { default: "h-6", small: "h-5" };
 
 const overflow =
-  "inline-flex items-center rounded-md bg-neutral-100 px-1.5 text-xs font-medium whitespace-nowrap text-neutral-600";
+  "inline-flex items-center rounded-md bg-neutral-100 px-2 text-xs font-medium whitespace-nowrap text-neutral-600";
 
 export type TagProps = {
   children: string;
@@ -77,7 +77,7 @@ function FittedTagList({ tags, size }: { tags: string[]; size: TagSize }) {
       const last = items[items.length - 1];
       setShown(
         countFitting({
-          starts: items.map((el) => el.offsetLeft),
+          starts: items.map((item) => item.offsetLeft),
           end: last ? last.offsetLeft + last.offsetWidth : 0,
           chipWidth: chip.offsetWidth,
           width: container.clientWidth,
@@ -124,9 +124,9 @@ function TagRow({ tags, shown, size }: { tags: string[]; shown: number; size: Ta
   const hidden = tags.slice(shown);
   return (
     <>
-      {tags.slice(0, shown).map((t) => (
-        <Tag key={t} size={size}>
-          {t}
+      {tags.slice(0, shown).map((tag) => (
+        <Tag key={tag} size={size}>
+          {tag}
         </Tag>
       ))}
       {hidden.length > 0 && <TagOverflow tags={hidden} size={size} />}

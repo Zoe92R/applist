@@ -33,12 +33,12 @@ export const Default: Story = {};
 
 export const WithText: Story = { args: { defaultValue: text(120) } };
 
-/** At the limit. Try typing: the input is blocked and a red message says why. */
+/** At the limit: further typing is blocked and a red message says why. */
 export const AtLimit: Story = { args: { defaultValue: text(8000) } };
 
 export const WithError: Story = { args: { error: "Please paste a job description." } };
 
-/** Disabled while the parser runs. */
+/** Read-only while the parser runs (not disabled, so focus stays in the modal). The "Parsing…" spinner lives on the Submit button. */
 export const Parsing: Story = { args: { readOnly: true, defaultValue: text(600) } };
 
 export const NoCounter: Story = { args: { maxLength: undefined } };

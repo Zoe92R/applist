@@ -3,7 +3,7 @@ import { cn } from "@/components/ui/cn";
 import { Icon } from "@/components/ui/Icon/Icon";
 
 export const controlBase =
-  "block w-full rounded-lg bg-white px-3 text-sm text-neutral-900 shadow-xs outline-1 -outline-offset-1 outline-neutral-300 placeholder:text-neutral-500 focus:outline-1 focus:-outline-offset-1 focus:outline-primary-600 aria-invalid:outline-1 aria-invalid:-outline-offset-1 aria-invalid:outline-danger-700 disabled:bg-neutral-50 disabled:text-neutral-500 disabled:pointer-events-none max-sm:text-base";
+  "block w-full rounded-lg bg-white px-3 text-sm text-neutral-900 shadow-xs outline-1 -outline-offset-1 outline-neutral-300 placeholder:text-neutral-500 focus:outline-primary-600 aria-invalid:outline-danger-700 data-invalid:outline-danger-700 disabled:bg-neutral-50 disabled:text-neutral-500 disabled:pointer-events-none max-sm:text-base";
 
 export type FieldProps = {
   label?: ReactNode;
