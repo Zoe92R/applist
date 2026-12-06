@@ -20,7 +20,11 @@ Import a component from its own file (`@/components/ui/Tag/Tag`), not from its f
 
 ## Code style
 
+Keep code DRY. Before writing a helper, search `lib/` for an existing one. Pure, non-UI logic (formatting, parsing, date math) doesn't belong in a component file. Put it in a topic file in `lib/` (`lib/dates.ts`), never a catch-all `utils.ts`, and import it from there. If you find the same logic in two places, move it to `lib/` rather than adding a third copy.
+
 Object keys are quoted consistently: if one key needs quotes (`"circle-check"`), quote every key in that object. ESLint enforces it (`quote-props`). When no key needs quotes, follow the React, Tailwind and Storybook docs convention and leave them unquoted (`stories: [...]`).
+
+Avoid `undefined` in types. Add `| undefined` to a callback parameter or return type only when "no value" is a real state the UI supports, such as a field the user can clear. If a library can produce `undefined` in a case the UI never needs, turn that case off with the library's option (DayPicker's `required`) rather than passing `undefined` on. Optional props (`value?: Date`) are fine: "not passed" is a real state.
 
 Callback parameters get full names, even in one-line callbacks: `steps.map((step) => ...)`, `options.find((option) => ...)`, `setOpen((open) => !open)`, `(event) => ...`. No single letters like `s`, `o`, `e`. The one exception is an index, which stays `i`.
 
