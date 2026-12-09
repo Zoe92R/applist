@@ -50,18 +50,33 @@ type TagListProps = {
   max?: number;
   size?: TagSize;
   wrap?: boolean;
+  dimmed?: boolean;
 };
 
-export function TagList({ tags, max, size = "default", wrap = false }: TagListProps) {
-  if (max === undefined && !wrap) return <FittedTagList tags={tags} size={size} />;
+export function TagList({
+  tags,
+  max,
+  size = "default",
+  wrap = false,
+  dimmed = false,
+}: TagListProps) {
+  if (max === undefined && !wrap) return <FittedTagList tags={tags} size={size} dimmed={dimmed} />;
   return (
     <div className={cn("flex items-center gap-2", wrap && "flex-wrap")}>
-      <TagRow tags={tags} shown={max ?? tags.length} size={size} />
+      <TagRow tags={tags} shown={max ?? tags.length} size={size} dimmed={dimmed} />
     </div>
   );
 }
 
-function FittedTagList({ tags, size }: { tags: string[]; size: TagSize }) {
+function FittedTagList({
+  tags,
+  size,
+  dimmed,
+}: {
+  tags: string[];
+  size: TagSize;
+  dimmed: boolean;
+}) {
   const containerRef = useRef<HTMLDivElement>(null);
   const measureRef = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(tags.length);
@@ -93,7 +108,7 @@ function FittedTagList({ tags, size }: { tags: string[]; size: TagSize }) {
 
   return (
     <div ref={containerRef} className="relative flex w-full min-w-0 items-center gap-2 overflow-hidden">
-      <TagRow tags={tags} shown={shown} size={size} />
+      <TagRow tags={tags} shown={shown} size={size} dimmed={dimmed} />
       <div ref={measureRef} aria-hidden className="invisible absolute top-0 left-0 flex gap-2">
         <TagRow tags={tags} shown={tags.length} size={size} />
         <TagOverflow tags={tags} size={size} />
@@ -120,16 +135,32 @@ function countFitting({
   return n;
 }
 
-function TagRow({ tags, shown, size }: { tags: string[]; shown: number; size: TagSize }) {
+function TagRow({
+  tags,
+  shown,
+  size,
+  dimmed = false,
+}: {
+  tags: string[];
+  shown: number;
+  size: TagSize;
+  dimmed?: boolean;
+}) {
   const hidden = tags.slice(shown);
   return (
     <>
       {tags.slice(0, shown).map((tag) => (
-        <Tag key={tag} size={size}>
+        <Tag key={tag} size={size} className={dimmed ? "text-neutral-500" : ""}>
           {tag}
         </Tag>
       ))}
-      {hidden.length > 0 && <TagOverflow tags={hidden} size={size} />}
+      {hidden.length > 0 && (
+        <TagOverflow
+          tags={hidden}
+          size={size}
+          className={dimmed ? "bg-neutral-50 text-neutral-500" : ""}
+        />
+      )}
     </>
   );
 }

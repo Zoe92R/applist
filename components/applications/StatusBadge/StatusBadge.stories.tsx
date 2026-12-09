@@ -28,6 +28,17 @@ export const AllStatuses: Story = {
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
       {Object.values(ApplicationStatus).map((status) => (
+        <StatusBadge key={status} status={status} company="Acme" onStatusChange={() => {}} />
+      ))}
+    </div>
+  ),
+};
+
+/** Without onStatusChange the badge is read-only: no chevron, no menu. */
+export const ReadOnly: Story = {
+  render: () => (
+    <div className="flex flex-wrap items-center gap-3">
+      {Object.values(ApplicationStatus).map((status) => (
         <StatusBadge key={status} status={status} company="Acme" />
       ))}
     </div>

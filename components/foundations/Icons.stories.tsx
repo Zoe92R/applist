@@ -10,6 +10,7 @@ const usage: Record<IconName, string> = {
   "chevron-right": "Next page",
   "chevron-up": "Collapse card",
   "arrow-up": "Sort direction",
+  "arrow-up-down": "Sortable column, not sorted",
   "external-link": "View posting",
   "star": "Interest",
   "circle": "Mark step complete",

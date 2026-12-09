@@ -40,7 +40,7 @@ Names are `<role>-<step>` using Tailwind's 50-900 numbering (higher = darker). O
 | `success-700` | Success text and border, complete-step check (5.5:1 on success-50) |
 | `success-800` | Hover of the filled complete check |
 | `danger-50` | Error banner fill |
-| `danger-700` | Error text, invalid field outline (6.5:1) |
+| `danger-700` | Error text, invalid field outline, "Overdue" next-step date (6.5:1) |
 | `accent-50` | Rejected badge fill |
 | `accent-700` | Rejected badge text (4.9:1 on accent-50) |
 | `info-100` | Interviewing badge fill |
