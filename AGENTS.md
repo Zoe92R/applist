@@ -41,6 +41,8 @@ export type StepState = (typeof StepState)[keyof typeof StepState];
 
 Token values (colors, fonts) live in `app/globals.css` (`@theme`) and `app/fonts.ts`; everything else is Tailwind's defaults. The rules for using them live in `design-system/*.md` (colors, typography, spacing, motion, content, states). The Applyst design system artifact (https://claude.ai/artifact/Bjx3BUNy8SeLAiwtMUQm29) is the visual reference and is updated after the code. Don't invent colors, sizes or spacing. If something isn't in the system, ask or pick the nearest existing step.
 
+When reviewing or changing UI, read the `design-system/*.md` files that apply to the change (e.g. `states.md` for lists, tables and forms; `motion.md` for transitions) and check the diff against them. The bullets below are a summary, not the full rules.
+
 - **Colors:** only the tokens in `design-system/colors.md`, plus `white`. Tailwind's default palette is off (`bg-neutral-600` works, `bg-slate-600` doesn't). Light theme only.
 - **Color meaning:** `primary-600` means "act" (one primary button per view, links, focus ring), never decoration. Status color only on the status badge and the mobile card's left edge.
 - **Units:** rem for type, spacing and component sizes; px only for 1px borders and rings, focus rings, shadows. Never override the root font-size.
