@@ -1,5 +1,6 @@
 import {
   ArrowUp,
+  ArrowUpDown,
   Check,
   ChevronDown,
   ChevronLeft,
@@ -33,6 +34,7 @@ const icons = {
   "chevron-right": ChevronRight,
   "chevron-up": ChevronUp,
   "arrow-up": ArrowUp,
+  "arrow-up-down": ArrowUpDown,
   "external-link": ExternalLink,
   "star": Star,
   "circle": Circle,

@@ -3,8 +3,10 @@ import { Icon } from "@/components/ui/Icon/Icon";
 import { Select } from "@/components/ui/Select/Select";
 import { ApplicationStatus } from "@/lib/applications";
 
-const base =
-  "inline-flex h-6 cursor-pointer items-center gap-1 rounded-md pr-1 pl-2 text-xs font-medium whitespace-nowrap inset-ring transition-colors duration-75 hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600";
+const shape =
+  "inline-flex h-6 items-center gap-1 rounded-md pl-2 text-xs font-medium whitespace-nowrap inset-ring";
+const button =
+  "cursor-pointer pr-1 transition-colors duration-75 hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600";
 
 const badgeStyles: Record<ApplicationStatus, string> = {
   [ApplicationStatus.Applied]: "bg-neutral-100 text-neutral-600 inset-ring-neutral-500/20",
@@ -37,18 +39,22 @@ export type StatusBadgeProps = {
 };
 
 export function StatusBadge({ status, company, onStatusChange, className = "" }: StatusBadgeProps) {
+  if (!onStatusChange) {
+    return <span className={cn(shape, "pr-2", badgeStyles[status], className)}>{status}</span>;
+  }
+
   return (
     <Select
       menuLabel="Status"
       className="inline-block"
       options={statusOptions}
       value={status}
-      onValueChange={(nextStatus) => onStatusChange?.(nextStatus as ApplicationStatus)}
+      onValueChange={(nextStatus) => onStatusChange(nextStatus as ApplicationStatus)}
       trigger={
         <button
           type="button"
           aria-label={`Status for ${company}: ${status}`}
-          className={cn(base, badgeStyles[status], className)}
+          className={cn(shape, button, badgeStyles[status], className)}
         >
           {status}
           <Icon name="chevron-down" size="sm" className="text-current" />

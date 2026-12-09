@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { ProcessList } from "@/components/ui/ProcessList/ProcessList";
-import { MAX_PROCESS_STEPS } from "@/lib/applications";
+import { MAX_PROCESS_STEPS } from "@/lib/process";
 
 const meta = {
   title: "UI/ProcessList",

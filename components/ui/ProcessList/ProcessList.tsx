@@ -1,24 +1,5 @@
 import { cn } from "@/components/ui/cn";
-
-export type ProcessStep = {
-  name: string;
-  done: boolean;
-};
-
-export const StepState = {
-  Done: "done",
-  Current: "current",
-  Pending: "pending",
-} as const;
-
-export type StepState = (typeof StepState)[keyof typeof StepState];
-
-export function stepStates(steps: ProcessStep[]): StepState[] {
-  const current = steps.findIndex((step) => !step.done);
-  return steps.map((step, i) =>
-    step.done ? StepState.Done : i === current ? StepState.Current : StepState.Pending,
-  );
-}
+import { StepState, stepStates, type ProcessStep } from "@/lib/process";
 
 const row = "flex min-h-6 items-center gap-2 text-sm";
 
