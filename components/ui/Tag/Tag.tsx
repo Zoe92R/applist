@@ -11,7 +11,7 @@ const pill =
 const pillSizes: Record<TagSize, string> = { default: "h-6", small: "h-5" };
 
 const overflow =
-  "inline-flex items-center rounded-md bg-neutral-100 px-2 text-xs font-medium whitespace-nowrap text-neutral-600";
+  "inline-flex cursor-default items-center rounded-md bg-neutral-100 px-2 text-xs font-medium whitespace-nowrap text-neutral-600";
 
 export type TagProps = {
   children: string;

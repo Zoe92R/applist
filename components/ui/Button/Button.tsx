@@ -37,7 +37,7 @@ export type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "childre
 };
 
 const base =
-  "inline-flex cursor-pointer items-center justify-center transition-colors duration-75 disabled:cursor-default disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600";
+  "inline-flex cursor-pointer items-center justify-center transition-colors duration-75 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600";
 
 const box = "gap-2 rounded-lg text-sm font-medium";
 const boxedVariants: Record<ButtonVariant, boolean> = {
@@ -57,8 +57,11 @@ export function Button({
   type = "button",
   onClick,
   children,
+  "aria-disabled": ariaDisabled,
   ...props
 }: ButtonProps) {
+  const softDisabled = ariaDisabled === true || ariaDisabled === "true";
+  const blocked = loading || softDisabled;
   const boxed = boxedVariants[variant];
   const hasLeadingIcon = loading || !!icon;
   const minWidth = variant === "primary" && size === "default" ? "min-w-24" : "";
@@ -67,9 +70,9 @@ export function Button({
     <button
       type={type}
       aria-busy={loading || undefined}
-      aria-disabled={loading || undefined}
+      aria-disabled={blocked || undefined}
       onClick={(event) => {
-        if (loading) {
+        if (blocked) {
           event.preventDefault();
           return;
         }
@@ -79,7 +82,11 @@ export function Button({
         base,
         boxed && [box, buttonSizes[size], hasLeadingIcon && leadingIconPadding[size]],
         buttonVariants[variant],
-        loading ? "cursor-default" : hoverVariants[variant],
+        loading
+          ? "cursor-default"
+          : softDisabled
+            ? "cursor-not-allowed opacity-50"
+            : hoverVariants[variant],
         minWidth,
         className,
       )}
