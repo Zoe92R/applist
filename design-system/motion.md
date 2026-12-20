@@ -12,6 +12,7 @@ This file is the only place the timings are defined. After changing it, update t
 | Modal | overlay fade + dialog fade/scale from 95%, 200ms `ease-out` | 150ms `ease-in` |
 | Bottom sheet (mobile) | slide up from below, 250ms `ease-out` | slide down, 200ms `ease-in` |
 | Toast | slide down 8px + fade, 200ms `ease-out` | fade, 150ms `ease-in` |
+| Spinner | fade in after a 300ms delay, 100ms `ease-out`, so fast waits show nothing | none, removed at once |
 | Hover colors | `transition-colors duration-75` (75ms, so hover feels instant) | |
 
 ## Principles
@@ -28,7 +29,7 @@ Everything respects `prefers-reduced-motion`.
 
 - Slides and scales become a plain fade, or nothing.
 - In Tailwind: `motion-safe:` to animate only when allowed, `motion-reduce:` to turn it off.
-- The only continuous animations are the loading pulse (`motion-safe:animate-pulse`) and the spinner (`motion-reduce:animate-none`). Both are off under reduced motion.
+- The only continuous animations are the loading pulse (`motion-safe:animate-pulse`) and the spinner (`motion-reduce:animate-none`). Both are off under reduced motion. The spinner's delayed fade-in stays on: it is opacity only, and without it the spinner would flash on fast waits.
 - No animation is the only way to communicate something. Loading also sets `aria-busy` and a status message.
 
 ## Don't

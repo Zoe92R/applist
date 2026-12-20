@@ -12,14 +12,18 @@ import type { PageSize } from "@/components/ui/Pagination/Pagination";
 type Props = {
   applications: Application[];
   loading?: boolean;
+  loadFailed?: boolean;
   initialPageSize?: PageSize;
+  onRetry: () => void;
   onNewApplication: () => void;
 };
 
 function TableStory({
   applications,
   loading,
+  loadFailed,
   initialPageSize,
+  onRetry,
   onNewApplication,
 }: Props) {
   // Status changes update the data, as the real page would.
@@ -30,6 +34,8 @@ function TableStory({
       <ApplicationsTable
         table={table}
         loading={loading}
+        loadFailed={loadFailed}
+        onRetry={onRetry}
         onStatusChange={(id, status) =>
           setData((rows) => rows.map((row) => (row.id === id ? { ...row, status } : row)))
         }
@@ -45,7 +51,7 @@ const meta = {
   component: TableStory,
   tags: ["autodocs"],
   parameters: { layout: "fullscreen" },
-  args: { applications: mockApplications, onNewApplication: fn() },
+  args: { applications: mockApplications, onRetry: fn(), onNewApplication: fn() },
 } satisfies Meta<typeof TableStory>;
 export default meta;
 
@@ -71,6 +77,18 @@ export const Empty: Story = {
     await expect(canvas.queryByRole("table")).not.toBeInTheDocument();
     await userEvent.click(canvas.getByRole("button", { name: "New application" }));
     await expect(args.onNewApplication).toHaveBeenCalledOnce();
+  },
+};
+
+/** The load failed: an Alert with "Try again", never the empty state. */
+export const LoadFailed: Story = {
+  args: { applications: [], loadFailed: true },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByRole("alert")).toHaveTextContent("We couldn't load your applications.");
+    await expect(canvas.queryByText("Nothing here yet")).not.toBeInTheDocument();
+    await userEvent.click(canvas.getByRole("button", { name: "Try again" }));
+    await expect(args.onRetry).toHaveBeenCalledOnce();
   },
 };
 

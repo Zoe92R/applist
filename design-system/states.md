@@ -15,6 +15,7 @@ This file defines how each state looks; colors come from `colors.md`, sizes from
 | Loading, inline save | Spinner + "Saving…", then "Saved" hint | Inline edits |
 | Error, field | Message under the field, outlined in `danger-700` | Forms |
 | Error, whole action | Alert (`role="alert"`) | Modals, failed load |
+| Error, no place on screen | Error toast (`role="alert"`) | Background save after leaving the page, row already gone |
 | Success | Toast (`role="status"`) | After a modal closes |
 | Disabled | Resting look at 50% opacity, `cursor-not-allowed` | Buttons, inputs |
 | Hover | One shade darker | Buttons, rows, menu items |
@@ -36,6 +37,7 @@ Which state to use when something is missing:
 | No applications | EmptyState |
 | Open row with no process steps | Em dash (`EmptyValue`) |
 | Missing value in a cell, About or Applied via | Em dash (`EmptyValue`) |
+| Applications failed to load | Alert with "Try again" (see Error), never the EmptyState |
 | No filter results | Not in v1, which has no filters. Define its own state when filters are added. |
 
 ## Loading
@@ -47,6 +49,7 @@ Which state to use when something is missing:
 | Button loading | `aria-busy="true"`, white spinner, label swaps to "Parsing…" | Parser Submit |
 | Inline status | `text-sm text-neutral-600` spinner + "Saving…", then a "Saved" hint | Inline saves |
 
+- Spinners appear only after 300ms (`motion.md`), so waits shorter than that show nothing. The Spinner component does this itself: render it whenever loading is true.
 - The table sets `aria-busy="true"` and a hidden `role="status"` announces "Loading applications…".
 
 ## Error
@@ -55,13 +58,20 @@ Which state to use when something is missing:
 - **Whole-action error:** Alert, `flex items-start gap-3 rounded-lg bg-danger-50 p-3 text-sm ring-1 ring-danger-700/20`, with a `circle-alert` icon in `text-danger-700` and `role="alert"`.
   - Short, in a modal above the footer.
   - With title and action, in place of the table card when applications fail to load: title in `font-medium text-danger-700`, a line of help in `text-neutral-700`, and a small tertiary "Try again" button tinted `text-danger-700 hover:bg-danger-700/10`.
+- **Error toast:** only when an action fails and there is no place on screen for an Alert: a background save that fails after the user moved to another page, or a delete that fails after the row is gone. If the form or modal is still open, use an Alert.
+  - The same card as the success toast, with a `circle-alert` icon in `text-danger-700` and `role="alert"`.
+  - A close button on the right: icon button (`size-6 rounded-md`) with an `x` icon (`size-4`) and `aria-label="Dismiss"`; the card's right padding drops to `pr-3`. No other buttons.
+  - It doesn't auto-dismiss: it's the only record of the failure, so it stays until the user closes it.
 - There is no success or info Alert variant in v1.
-- Don't disable Save or Submit to signal validation. Show the error instead.
+- Don't disable Save or Submit because a field is invalid. Let the user click it, then show the field errors.
+- Clear the Alert when the user submits again, so an old error doesn't stay on screen.
+- Keep what the user typed after a failure.
 
 ## Success
 
-- A toast after a modal closes successfully: white card, `flex w-72 items-center gap-3 rounded-lg bg-white px-4 py-3 text-sm shadow-lg ring-1 ring-neutral-900/5`, a `text-success-700` check-circle icon (`size-5`) and the message in `font-medium text-neutral-900`.
+- A toast after a modal closes successfully: white card, `flex w-72 items-start gap-3 rounded-lg bg-white px-4 py-3 text-sm shadow-lg ring-1 ring-neutral-900/5`, a `text-success-700` check-circle icon (`size-5`) and the message in `font-medium text-neutral-900`.
 - `role="status"`, top-center, auto-dismiss after a few seconds.
+- At most 3 toasts on screen, errors included. The oldest is dropped first. A toast that is already fading out doesn't count.
 - Inline saves show a brief "Saved" hint (`text-xs text-success-700`) after blur instead of a toast.
 
 ## Disabled

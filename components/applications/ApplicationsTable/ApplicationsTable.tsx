@@ -2,6 +2,7 @@
 
 import { createContext, use } from "react";
 import { createColumnHelper, type Table as TanStackTable } from "@tanstack/react-table";
+import { Alert } from "@/components/ui/Alert/Alert";
 import { Button } from "@/components/ui/Button/Button";
 import type { PageSize } from "@/components/ui/Pagination/Pagination";
 import { ProcessList } from "@/components/ui/ProcessList/ProcessList";
@@ -131,6 +132,8 @@ export function useApplicationsTable({ data, initialPageSize }: UseApplicationsT
 export type ApplicationsTableProps = {
   table: TanStackTable<Application>;
   loading?: boolean;
+  loadFailed?: boolean;
+  onRetry: () => void;
   onNewApplication: () => void;
   onStatusChange?: StatusChangeHandler;
   onEditSteps?: (application: Application) => void;
@@ -139,10 +142,23 @@ export type ApplicationsTableProps = {
 export function ApplicationsTable({
   table,
   loading = false,
+  loadFailed = false,
+  onRetry,
   onNewApplication,
   onStatusChange,
   onEditSteps,
 }: ApplicationsTableProps) {
+  if (loadFailed && !loading) {
+    return (
+      <Alert
+        title="We couldn't load your applications."
+        action={{ label: "Try again", onClick: onRetry }}
+      >
+        Check your connection, then try again.
+      </Alert>
+    );
+  }
+
   return (
     <StatusChangeContext value={onStatusChange}>
       <Table

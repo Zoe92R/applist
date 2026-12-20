@@ -72,6 +72,6 @@ When reviewing or changing UI, read the `design-system/*.md` files that apply to
 - **Focus:** `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600` on every interactive element.
 - **Icons:** `lucide-react`, outline, `size-4` or `size-5`. `Icon` is `neutral-600` by default; pass `text-current` when it should match its parent (buttons, links, errors, badges). Icon-only buttons always carry `aria-label`. No emoji.
 - **Motion** (`design-system/motion.md`): short and quiet, only the timings listed there, and everything respects `prefers-reduced-motion`.
-- **Copy** (`design-system/content.md`): plain, short, sentence-style. Errors say what to do, inline, never in a toast. Confirmations are past-tense toasts ("Application added").
+- **Copy** (`design-system/content.md`): plain, short, sentence-style. Errors say what to do, inline; an error toast is only for failures with no place on screen (`states.md`). Confirmations are past-tense toasts ("Application added").
 - **States** (`design-system/states.md`): every list, table and form has a defined empty, loading and error state before it ships.
 - **Dates:** "Oct 14"; add the year only when it isn't the current year. Use `Intl.DateTimeFormat('en-US', ...)` and `tabular-nums` in columns.
