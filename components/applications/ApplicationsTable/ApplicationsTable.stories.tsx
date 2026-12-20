@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { expect, fn, userEvent, within } from "storybook/test";
 import {
   ApplicationsTable,
   useApplicationsTable,
@@ -8,9 +9,19 @@ import { manyApplications, mockApplications } from "@/lib/mockApplications";
 import type { Application } from "@/lib/applications";
 import type { PageSize } from "@/components/ui/Pagination/Pagination";
 
-type Props = { applications: Application[]; loading?: boolean; initialPageSize?: PageSize };
+type Props = {
+  applications: Application[];
+  loading?: boolean;
+  initialPageSize?: PageSize;
+  onNewApplication: () => void;
+};
 
-function TableStory({ applications, loading, initialPageSize }: Props) {
+function TableStory({
+  applications,
+  loading,
+  initialPageSize,
+  onNewApplication,
+}: Props) {
   // Status changes update the data, as the real page would.
   const [data, setData] = useState(applications);
   const table = useApplicationsTable({ data, initialPageSize });
@@ -23,7 +34,7 @@ function TableStory({ applications, loading, initialPageSize }: Props) {
           setData((rows) => rows.map((row) => (row.id === id ? { ...row, status } : row)))
         }
         onEditSteps={() => {}}
-        emptyState={<p className="text-sm text-neutral-600">Nothing here yet</p>}
+        onNewApplication={onNewApplication}
       />
     </div>
   );
@@ -34,7 +45,7 @@ const meta = {
   component: TableStory,
   tags: ["autodocs"],
   parameters: { layout: "fullscreen" },
-  args: { applications: mockApplications },
+  args: { applications: mockApplications, onNewApplication: fn() },
 } satisfies Meta<typeof TableStory>;
 export default meta;
 
@@ -53,4 +64,52 @@ export const Paginated: Story = { args: { applications: manyApplications(24) } }
 export const Loading: Story = { args: { loading: true } };
 
 /** No applications: the card is replaced by the empty state. */
-export const Empty: Story = { args: { applications: [] } };
+export const Empty: Story = {
+  args: { applications: [] },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.queryByRole("table")).not.toBeInTheDocument();
+    await userEvent.click(canvas.getByRole("button", { name: "New application" }));
+    await expect(args.onNewApplication).toHaveBeenCalledOnce();
+  },
+};
+
+/** Every optional value missing: an em dash in each cell, and in About and Applied via. */
+export const MissingValues: Story = {
+  args: {
+    applications: [
+      {
+        ...mockApplications[0],
+        workMode: undefined,
+        techStack: [],
+        nextStep: undefined,
+        postingUrl: undefined,
+        about: undefined,
+        appliedVia: undefined,
+      },
+    ],
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const headers = canvas.getAllByRole("columnheader");
+    // rows[0] is the header row.
+    const cells = within(canvas.getAllByRole("row")[1]).getAllByRole("cell");
+    for (const column of ["Work mode", "Tech stack", "Next step", "Posting"]) {
+      const index = headers.findIndex((header) => header.textContent?.includes(column));
+      await expect(cells[index]).toHaveTextContent("—");
+    }
+    await userEvent.click(canvas.getByRole("button", { name: /Acme Corp/, expanded: false }));
+    await expect(canvas.getByText("About").parentElement).toHaveTextContent("—");
+    await expect(canvas.getByText("Applied via").parentElement).toHaveTextContent("—");
+  },
+};
+
+/** No process steps: the open row shows an em dash, like any other empty value. */
+export const EmptyProcess: Story = {
+  args: { applications: [{ ...mockApplications[0], process: [] }] },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: /Acme Corp/, expanded: false }));
+    await expect(canvas.getByText("Process").parentElement).toHaveTextContent("—");
+  },
+};
