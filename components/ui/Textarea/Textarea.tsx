@@ -19,7 +19,6 @@ export function Textarea({
   ...props
 }: TextareaProps) {
   const errorId = useId();
-  // Only needed to count characters when the textarea is uncontrolled.
   const [inner, setInner] = useState(String(defaultValue ?? ""));
   const length = String(value ?? inner).length;
   const atLimit = maxLength !== undefined && length >= maxLength;

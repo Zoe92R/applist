@@ -41,7 +41,6 @@ export function useTable<TData>({
   const pageIndex = clampPageIndex(pagination, data.length);
   if (pageIndex !== pagination.pageIndex) setPagination({ ...pagination, pageIndex });
 
-  // TanStack returns one table object and changes it in place, so never memoize on it.
   // eslint-disable-next-line react-hooks/incompatible-library
   return useReactTable({
     data,

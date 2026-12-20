@@ -9,7 +9,6 @@ import { Tooltip } from "@/components/ui/Tooltip/Tooltip";
 export const pageSizes = [10, 25, 50] as const;
 export type PageSize = (typeof pageSizes)[number];
 
-/** Rows per page until the user picks another size: the smallest option. */
 export const DEFAULT_PAGE_SIZE: PageSize = pageSizes[0];
 
 const pageSizeOptions = pageSizes.map((size) => ({ value: String(size), label: String(size) }));
@@ -19,7 +18,6 @@ const hasPagination =({ pageIndex, rowCount }: { pageIndex: number; rowCount: nu
 
 export type PaginationProps = {
   pageIndex: number;
-  /** Current rows per page; useTable only allows `pageSizes`. */
   pageSize: number;
   rowCount: number;
   onPageChange: (pageIndex: number) => void;

@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/components/ui/cn";
 import { CheckboxBox } from "@/components/ui/Checkbox/Checkbox";
 import { menuItem, menuLabelText, menuPanel, type SelectOption } from "@/components/ui/Select/Select";
-import { useCloseFocus } from "@/components/ui/useCloseFocus";
+import { useCloseFocus } from "@/components/ui/hooks/useCloseFocus";
 
 export type CheckboxMenuProps = {
   trigger: ReactNode;
