@@ -25,9 +25,18 @@ This file defines how each state looks; colors come from `colors.md`, sizes from
 Replaces the table card when there are no applications.
 
 - The fanned-cards illustration, "Nothing here yet" (`text-base font-medium`), one line of guidance (`text-sm text-neutral-600`) and a **secondary** "New application" button.
-- Centered in the same card as the table: `flex flex-col items-center p-8 text-center`.
+- Centered in the same card as the table: `flex flex-col items-center px-6 py-12 text-center`.
 - The page header keeps its primary button, reads "0 applications" and hides Fields.
 - The empty-state button is secondary so it doesn't compete with the primary one in the header.
+
+Which state to use when something is missing:
+
+| Case | What it shows |
+| --- | --- |
+| No applications | EmptyState |
+| Open row with no process steps | Em dash (`EmptyValue`) |
+| Missing value in a cell, About or Applied via | Em dash (`EmptyValue`) |
+| No filter results | Not in v1, which has no filters. Define its own state when filters are added. |
 
 ## Loading
 

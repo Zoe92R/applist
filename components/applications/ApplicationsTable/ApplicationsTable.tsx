@@ -1,7 +1,6 @@
 "use client";
 
 import { createContext, use } from "react";
-import type { ReactNode } from "react";
 import { createColumnHelper, type Table as TanStackTable } from "@tanstack/react-table";
 import { Button } from "@/components/ui/Button/Button";
 import type { PageSize } from "@/components/ui/Pagination/Pagination";
@@ -16,26 +15,20 @@ import {
   TextCell,
 } from "@/components/ui/Table/TableCell";
 import { useTable } from "@/components/ui/Table/useTable";
+import {
+  ApplicationsEmptyState,
+  EmptyReason,
+} from "@/components/applications/ApplicationsEmptyState/ApplicationsEmptyState";
 import { NextStepCell } from "@/components/applications/ApplicationsTable/NextStepCell";
 import { StatusBadge } from "@/components/applications/StatusBadge/StatusBadge";
 import { isInactive, type Application, type ApplicationStatus } from "@/lib/applications";
 
-// The desktop applications list: the generic Table with the application columns and
-// detail row. One table instance feeds the Table, the Fields menu, Pagination and (below
-// `md`) the MobileCards, so they all stay in step.
-
 type StatusChangeHandler = (id: string, status: ApplicationStatus) => void;
 
-/**
- * The page's onStatusChange, for the status cells. Through context rather than a column
- * argument, so the columns stay a constant and an inline callback doesn't rebuild them.
- * Missing in a read-only table.
- */
 const StatusChangeContext = createContext<StatusChangeHandler | undefined>(undefined);
 
 function StatusCell({ application }: { application: Application }) {
   const onStatusChange = use(StatusChangeContext);
-  // The StatusBadge stays at full strength on inactive rows, so no dimming.
   return (
     <CellContent>
       <StatusBadge
@@ -49,13 +42,12 @@ function StatusCell({ application }: { application: Application }) {
 
 const columnHelper = createColumnHelper<Application>();
 
-/** The application columns. Next step has `meta.fill`, so it takes the remaining width. */
 export const applicationColumns = [
   columnHelper.accessor("company", {
     id: "company",
     header: "Company / role",
     size: 240,
-    enableHiding: false, // always visible
+    enableHiding: false,
     enableSorting: false,
     meta: { skeleton: "w-32" },
     cell: ({ row }) => (
@@ -66,14 +58,13 @@ export const applicationColumns = [
         expanded={row.getIsExpanded()}
         onToggle={() => row.toggleExpanded()}
         inactive={isInactive(row.original.status)}
-        // TODO: trailing={<Star ... />} once the Star component exists.
       />
     ),
   }),
   columnHelper.accessor("workMode", {
     id: "workMode",
     header: "Work mode",
-    size: 120, // not in the spec, which only sizes the columns below
+    size: 120,
     enableSorting: false,
     meta: { skeleton: "w-16" },
     cell: ({ row }) => (
@@ -98,16 +89,12 @@ export const applicationColumns = [
       <TagsCell tags={row.original.techStack} inactive={isInactive(row.original.status)} />
     ),
   }),
-  // Inactive rows sort as if they had no step: a rejected application's old date isn't
-  // overdue work, so it must not rise above the steps that need attention.
   columnHelper.accessor((row) => (isInactive(row.status) ? undefined : row.nextStep?.date), {
     id: "nextStep",
     header: "Next step",
     enableSorting: true,
-    // Rows without a step sink to the bottom whichever way it's sorted. Dates are ISO, so
-    // the default sort is chronological, and overdue steps (the oldest) come first.
     sortUndefined: "last",
-    meta: { skeleton: "w-28", fill: true }, // takes the remaining width
+    meta: { skeleton: "w-28", fill: true },
     cell: ({ row }) => (
       <NextStepCell step={row.original.nextStep} inactive={isInactive(row.original.status)} />
     ),
@@ -116,7 +103,7 @@ export const applicationColumns = [
     id: "posting",
     header: "Posting",
     size: 88,
-    enableHiding: false, // always visible
+    enableHiding: false,
     enableSorting: false,
     meta: { skeleton: "w-10" },
     cell: ({ row }) => (
@@ -127,11 +114,9 @@ export const applicationColumns = [
 
 export type UseApplicationsTableOptions = {
   data: Application[];
-  /** Rows per page at first. Defaults to DEFAULT_PAGE_SIZE; the user changes it in Pagination. */
   initialPageSize?: PageSize;
 };
 
-/** The applications table instance, sorted by next step, soonest first. */
 export function useApplicationsTable({ data, initialPageSize }: UseApplicationsTableOptions) {
   return useTable({
     data,
@@ -145,20 +130,16 @@ export function useApplicationsTable({ data, initialPageSize }: UseApplicationsT
 
 export type ApplicationsTableProps = {
   table: TanStackTable<Application>;
-  /** First load: placeholder rows instead of data. */
   loading?: boolean;
-  /** Shown instead of the card when there are no applications. TODO: pass the EmptyState. */
-  emptyState?: ReactNode;
-  /** Called when a status is picked in a row's StatusBadge menu. */
+  onNewApplication: () => void;
   onStatusChange?: StatusChangeHandler;
-  /** Shows an "Edit steps" button in the expanded row. TODO: opens the ProcessEditor. */
   onEditSteps?: (application: Application) => void;
 };
 
 export function ApplicationsTable({
   table,
-  loading,
-  emptyState,
+  loading = false,
+  onNewApplication,
   onStatusChange,
   onEditSteps,
 }: ApplicationsTableProps) {
@@ -168,7 +149,12 @@ export function ApplicationsTable({
         table={table}
         loading={loading}
         loadingLabel="Loading applications…"
-        emptyState={emptyState}
+        emptyState={
+          <ApplicationsEmptyState
+            reason={EmptyReason.NoApplications}
+            onAction={onNewApplication}
+          />
+        }
         renderExpanded={(row) => (
           <ApplicationRowDetail application={row.original} onEditSteps={onEditSteps} />
         )}
@@ -177,7 +163,6 @@ export function ApplicationsTable({
   );
 }
 
-/** An open row's detail: About, Applied via and the process. */
 function ApplicationRowDetail({
   application,
   onEditSteps,
@@ -195,7 +180,13 @@ function ApplicationRowDetail({
           <p className="text-sm text-neutral-600">{application.appliedVia || <EmptyValue />}</p>
         </TableDetailSection>
         <TableDetailSection label="Process">
-          <ProcessList steps={application.process} />
+          {application.process.length > 0 ? (
+            <ProcessList steps={application.process} />
+          ) : (
+            <p className="text-sm text-neutral-600">
+              <EmptyValue />
+            </p>
+          )}
           {onEditSteps && (
             <Button
               variant="tertiary"

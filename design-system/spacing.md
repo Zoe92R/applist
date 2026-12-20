@@ -50,6 +50,7 @@ Every fixed size in the UI is listed here. A size that isn't in this table is of
 | Logo mark, small / medium | `size-9` / `size-10` | 36 / 40 |
 | Primary button minimum width | `min-w-24` | 96 (label swaps don't shift the footer) |
 | Toast width | `w-72` | 288 |
+| Empty-state illustration | `h-30 w-40` | 120 × 160 (height × width) |
 | Skeleton bar height | `h-2.5` | 10 |
 | Icon, small (buttons, menus, badges) | `size-4` | 16 |
 | Icon, default (icon-only buttons, toasts, chevron) | `size-5` | 20 |
