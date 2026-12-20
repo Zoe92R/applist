@@ -5,8 +5,8 @@ import { cn } from "@/components/ui/cn";
 export type LogoSize = "sm" | "md";
 
 const markSizes: Record<LogoSize, string> = {
-  sm: "size-9", // 36px
-  md: "size-10", // 40px
+  sm: "size-9",
+  md: "size-10",
 };
 
 export function Logo({ size = "md", className = "" }: { size?: LogoSize; className?: string }) {

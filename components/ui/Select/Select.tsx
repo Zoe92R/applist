@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/components/ui/cn";
 import { controlBase, FieldError, FieldLabelText, type FieldProps } from "@/components/ui/Field/Field";
 import { Icon } from "@/components/ui/Icon/Icon";
-import { useCloseFocus } from "@/components/ui/useCloseFocus";
+import { useCloseFocus } from "@/components/ui/hooks/useCloseFocus";
 
 export type SelectOption = {
   value: string;
@@ -57,7 +57,6 @@ export function Select({
   return (
     <div
       className={className}
-      // React events bubble through the portal, so this sees the trigger and the list.
       {...trackProps}
     >
       {label && <FieldLabelText id={labelId} label={label} optional={optional} />}

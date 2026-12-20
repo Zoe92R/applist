@@ -9,7 +9,6 @@ const sizes: Record<AvatarSize, string> = {
 
 const firstLetter = (word: string) => word.match(/\p{L}/u)?.[0] ?? "";
 
-/** Initials from the name, else the first letter of the email, else "" (Avatar then shows a user icon). */
 export function getInitials(name?: string | null, email?: string | null): string {
   const words = (name ?? "").trim().split(/\s+/).filter((word) => firstLetter(word));
   if (words.length > 0) {
@@ -26,11 +25,6 @@ export type AvatarProps = {
   size?: AvatarSize;
 };
 
-/**
- * Always hidden from screen readers: the person's name is shown next to the avatar,
- * or carried by the label of the button or link around it.
- * Inside a `group` button or link, the fill darkens on hover and while it's expanded.
- */
 export function Avatar({ name, email, size = "default" }: AvatarProps) {
   const initials = getInitials(name, email);
 

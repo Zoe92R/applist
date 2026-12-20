@@ -5,13 +5,6 @@ import { CellContent, cellText, EmptyCell, TruncatedText } from "@/components/ui
 import type { ScheduledStep } from "@/lib/applications";
 import { DateEmphasis, dateEmphasis, formatDate } from "@/lib/dates";
 
-/**
- * The Next Step cell: step type over "date · interviewer". Today shows as "Today" and a
- * past date as "Overdue · Oct 2" (a scheduled step is never complete, so it is overdue).
- * Inactive rows drop the Today/Overdue color: the step no longer needs attention.
- * Read-only for now: it has none of the NextStep component's actions.
- * TODO: replace with NextStep (mark complete, "Schedule next step", "All steps complete").
- */
 export function NextStepCell({
   step,
   today,
@@ -22,8 +15,6 @@ export function NextStepCell({
   inactive?: boolean;
 }) {
   if (!step) {
-    // A closed application with no step says so; an active one will offer
-    // "Schedule next step" once NextStep exists.
     if (!inactive) return <EmptyCell />;
     return (
       <CellContent>
@@ -52,7 +43,6 @@ export function NextStepCell({
         >
           <span
             className={cn(
-              // Weight and dark text, not indigo: primary-600 is only for things you can act on.
               !inactive && emphasis === DateEmphasis.Today && "font-medium text-neutral-900",
               !inactive && emphasis === DateEmphasis.Overdue && "font-medium text-danger-700",
             )}

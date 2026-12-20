@@ -20,6 +20,8 @@ Import a component from its own file (`@/components/ui/Tag/Tag`), not from its f
 
 ## Code style
 
+Shared React hooks live in `components/ui/hooks/` as flat files (`components/ui/hooks/useCloseFocus.ts`), not loose in `components/ui/` and not in `lib/` (which is for pure, non-React logic). Give a hook its own folder only once it has companion files, such as a test.
+
 Keep code DRY. Before writing a helper, search `lib/` for an existing one. Pure, non-UI logic (formatting, parsing, date math) doesn't belong in a component file. Put it in a topic file in `lib/` (`lib/dates.ts`), never a catch-all `utils.ts`, and import it from there. If you find the same logic in two places, move it to `lib/` rather than adding a third copy.
 
 No magic numbers or strings in logic. A value that carries meaning (a default, a limit, a threshold) is a named constant in UPPER_SNAKE_CASE (`DEFAULT_PAGE_SIZE`, `MAX_PROCESS_STEPS`), defined once next to the code that owns it and imported everywhere else, including stories. Derive related values from it (`pageSizes[0]`) rather than repeating the number. Tailwind classes and one-off layout values in config objects (a column's `size`) are not magic numbers.
@@ -36,6 +38,24 @@ A set of named values (states, variants, sizes) is an `as const` object plus a t
 export const StepState = { Done: "done", Current: "current", Pending: "pending" } as const;
 export type StepState = (typeof StepState)[keyof typeof StepState];
 ```
+
+## Next.js
+
+Cache Components is on (`cacheComponents`, `partialPrefetching` in `next.config.ts`). Cache with `'use cache'` and `cacheLife`, not implicit `fetch` caching or `revalidate` options.
+
+Default to Server Components. Add `'use client'` only for state, effects or browser APIs.
+
+`params` and `searchParams` are Promises: await them.
+
+The React Compiler is on (`reactCompiler` in `next.config.ts`). Don't add `useMemo`, `useCallback` or `React.memo` by default; add one only if profiling shows a real problem or an effect dependency needs a stable identity.
+
+Do authorization checks near the data (Server Components, Server Actions, Route Handlers), not only in Proxy. Proxy is not an authorization boundary.
+
+After changes run `npx tsc --noEmit`, `npm run lint` and `npm run build`. Treat deprecation warnings as a signal to read the matching guide in `node_modules/next/dist/docs/`.
+
+## Decisions
+
+`DECISIONS.md` records why each technical choice was made. When a significant choice is made (a library, a pattern, an architecture change), add an entry with the alternatives and trade-offs. Never write the **Why** or **Would change** lines yourself: leave them marked `(mine)` for the developer. Don't remove or rewrite the developer's own text.
 
 ## Design system
 
