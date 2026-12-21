@@ -14,6 +14,7 @@ import {
   ExternalLink,
   ListFilter,
   LoaderCircle,
+  LogOut,
   Pencil,
   Plus,
   Search,
@@ -47,6 +48,7 @@ const icons = {
   "pencil": Pencil,
   "trash-2": Trash2,
   "loader-circle": LoaderCircle,
+  "log-out": LogOut,
   "user": User,
 } satisfies Record<string, LucideIcon>;
 
