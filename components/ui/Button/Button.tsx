@@ -36,8 +36,9 @@ export type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "childre
   children?: ReactNode;
 };
 
+// The outline color is set at rest too: transition-colors would otherwise fade the focus ring in from the text color.
 const base =
-  "inline-flex cursor-pointer items-center justify-center transition-colors duration-75 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600";
+  "inline-flex cursor-pointer items-center justify-center outline-primary-600 transition-colors duration-75 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600";
 
 const box = "gap-2 rounded-lg text-sm font-medium";
 const boxedVariants: Record<ButtonVariant, boolean> = {

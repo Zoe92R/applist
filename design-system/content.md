@@ -18,9 +18,10 @@ Verbs or nouns the user recognizes: "New application", "Submit", "Save", "Cancel
 
 ## Errors
 
-- Say what to do, in one short sentence, inline next to the problem. Never in a toast.
+- Say what to do, in one short sentence, inline next to the problem. Use an error toast only when there is no place on screen for the message (see `states.md`).
 - Field error under the field: "Please choose a date."
 - Whole-action error: "Something went wrong. Please try again." The user's input stays in place.
+- Error toast: what failed and what to do: "We couldn't save the process. Please try again."
 - Failed load: a title, one line of help and a "Try again" button.
 
 ## Confirmations

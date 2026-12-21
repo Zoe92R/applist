@@ -149,7 +149,7 @@ export function LinkCell({
         target="_blank"
         rel="noopener noreferrer"
         className={cn(
-          "inline-flex items-center gap-1 rounded-sm text-sm font-medium transition-colors duration-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600",
+          "inline-flex items-center gap-1 rounded-sm text-sm font-medium outline-primary-600 transition-colors duration-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600",
           inactive
             ? "text-neutral-500 hover:text-neutral-700"
             : "text-primary-600 hover:text-primary-700",

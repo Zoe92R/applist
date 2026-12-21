@@ -66,7 +66,7 @@ export const AllVariants: Story = {
         <Button size="small" variant="tertiary">Cancel</Button>
       </div>
       <div className="flex flex-wrap items-center gap-3">
-        <Button disabled>Save</Button>
+        <Button disabled>Next</Button>
         <Button variant="secondary" disabled>Fields</Button>
         <Button variant="tertiary" disabled>Cancel</Button>
         <Button variant="link" disabled>View</Button>

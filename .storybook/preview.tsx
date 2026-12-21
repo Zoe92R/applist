@@ -1,12 +1,17 @@
 import type { Preview } from '@storybook/nextjs-vite'
 import { geistSans, manrope } from '@/app/fonts'
 import '@/app/globals.css'
+import { ToastProvider } from '@/components/ui/Toast/Toast'
 
 const preview: Preview = {
   decorators: [
-    (Story) => (
+    // ToastProvider matches app/layout.tsx, so components that call useToast()
+    // work in any story. `parameters.toastDuration` shortens toasts in tests.
+    (Story, context) => (
       <div className={`${geistSans.variable} ${manrope.variable} font-sans antialiased`}>
-        <Story />
+        <ToastProvider duration={context.parameters.toastDuration}>
+          <Story />
+        </ToastProvider>
       </div>
     ),
   ],

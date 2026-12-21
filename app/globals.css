@@ -53,6 +53,18 @@
   }
 }
 
+/* Spinner enter (design system motion: fades in after a delay, so fast waits show nothing).
+   The delay comes from SPINNER_DELAY_MS, set inline. Opacity only, so it stays on under reduced motion. */
+@theme {
+  --animate-spinner-in: spinner-in 100ms ease-out both;
+
+  @keyframes spinner-in {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
 body {
   background: var(--color-white);
   color: var(--color-neutral-900);

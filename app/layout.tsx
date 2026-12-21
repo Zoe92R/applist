@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { geistSans, manrope } from "@/app/fonts";
+import { ToastProvider } from "@/components/ui/Toast/Toast";
 import "@/app/globals.css";
 
 export const metadata: Metadata = {
@@ -13,7 +14,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${manrope.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <ToastProvider>{children}</ToastProvider>
+      </body>
     </html>
   );
 }

@@ -15,7 +15,7 @@ const box =
 const boxStates = {
   on: "bg-primary-600 text-white group-hover:bg-primary-700",
   onDisabled: "bg-neutral-300 text-white",
-  off: "bg-white outline-1 -outline-offset-1 outline-neutral-400 group-hover:outline-neutral-500",
+  off: "bg-white outline-1 -outline-offset-1 outline-neutral-400 group-hover:outline-neutral-500 group-aria-invalid:outline-danger-700",
   offDisabled: "bg-neutral-100 outline-1 -outline-offset-1 outline-neutral-300",
 } as const;
 
