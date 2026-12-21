@@ -53,6 +53,10 @@ Do authorization checks near the data (Server Components, Server Actions, Route 
 
 After changes run `npx tsc --noEmit`, `npm run lint` and `npm run build`. Treat deprecation warnings as a signal to read the matching guide in `node_modules/next/dist/docs/`.
 
+## Git
+
+Never commit or push without asking first and getting a specific yes. After a change, leave it uncommitted, say which files changed, and ask. A yes to a fix is not a yes to commit or push it, and a yes to one commit or push doesn't cover the next.
+
 ## Decisions
 
 `DECISIONS.md` records why each technical choice was made. When a significant choice is made (a library, a pattern, an architecture change), add an entry with the alternatives and trade-offs. Never write the **Why** or **Would change** lines yourself: leave them marked `(mine)` for the developer. Don't remove or rewrite the developer's own text.

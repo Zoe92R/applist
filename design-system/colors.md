@@ -16,8 +16,8 @@ Names are `<role>-<step>` using Tailwind's 50-900 numbering (higher = darker). O
 | `neutral-100` | Tag and Applied-badge fill, skeleton, menu item highlight |
 | `neutral-200` | Hairlines: card/table borders, row dividers |
 | `neutral-300` | Input outline, dashed empty-field outline |
-| `neutral-400` | Non-text edges only: checkbox, empty star (2.6:1, never text) |
-| `neutral-500` | Placeholders, counters, dimmed text (4.8:1 on white) |
+| `neutral-400` | Non-text edges only: checkbox (2.6:1, never text) |
+| `neutral-500` | Placeholders, counters, dimmed text (4.8:1 on white), empty-star outline |
 | `neutral-600` | Secondary text, labels, icons (7.5:1) |
 | `neutral-700` | Tag text |
 | `neutral-900` | Primary text, titles (17:1) |
@@ -46,6 +46,7 @@ Names are `<role>-<step>` using Tailwind's 50-900 numbering (higher = darker). O
 | `info-100` | Interviewing badge fill |
 | `info-800` | Interviewing badge text (7.2:1) |
 | `star-500` | Interest star. Icon only, never a status |
+| `star-600` | Hover of the interest star: outline when empty, fill when starred (3.2:1) |
 
 Contrast ratios are against `white` unless noted; recheck them whenever a value changes in `globals.css`.
 

@@ -43,11 +43,11 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-/** Same icon, two props: empty star is neutral-400, filled star is star-500. */
+/** Same icon, two props: empty star is neutral-500, filled star is star-500. */
 export const Stars: Story = {
   render: () => (
     <div className="flex items-center gap-4">
-      <Icon name="star" size="md" className="text-neutral-400" label="Not starred" />
+      <Icon name="star" size="md" className="text-neutral-500" label="Not starred" />
       <Icon name="star" size="md" filled label="Starred" />
     </div>
   ),
