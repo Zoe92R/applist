@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useRef, useState, type FormEvent } from "react";
-import { expect, fn, userEvent, within } from "storybook/test";
+import { expect, fireEvent, fn, userEvent, within } from "storybook/test";
 import { Alert } from "@/components/ui/Alert/Alert";
 import { Button } from "@/components/ui/Button/Button";
 import { Input } from "@/components/ui/Input/Input";
@@ -46,7 +46,8 @@ export const WithTitleAndAction: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("alert")).toHaveTextContent("We couldn't load your applications.");
-    await userEvent.click(canvas.getByRole("button", { name: "Try again" }));
+    // fireEvent doesn't move focus, so the story doesn't open with a focus ring.
+    await fireEvent.click(canvas.getByRole("button", { name: "Try again" }));
     await expect(args.action?.onClick).toHaveBeenCalledOnce();
   },
 };

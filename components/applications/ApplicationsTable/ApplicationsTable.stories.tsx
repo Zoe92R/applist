@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect, fn, userEvent, within } from "storybook/test";
+import { expect, fireEvent, fn, userEvent, within } from "storybook/test";
 import {
   ApplicationsTable,
   useApplicationsTable,
@@ -87,7 +87,8 @@ export const LoadFailed: Story = {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("alert")).toHaveTextContent("We couldn't load your applications.");
     await expect(canvas.queryByText("Nothing here yet")).not.toBeInTheDocument();
-    await userEvent.click(canvas.getByRole("button", { name: "Try again" }));
+    // fireEvent doesn't move focus, so the story doesn't open with a focus ring.
+    await fireEvent.click(canvas.getByRole("button", { name: "Try again" }));
     await expect(args.onRetry).toHaveBeenCalledOnce();
   },
 };

@@ -6,7 +6,7 @@ import { ApplicationStatus } from "@/lib/applications";
 const shape =
   "inline-flex h-6 items-center gap-1 rounded-md pl-2 text-xs font-medium whitespace-nowrap inset-ring";
 const button =
-  "cursor-pointer pr-1 transition-colors duration-75 hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600";
+  "cursor-pointer pr-1 outline-primary-600 transition-colors duration-75 hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600";
 
 const badgeStyles: Record<ApplicationStatus, string> = {
   [ApplicationStatus.Applied]: "bg-neutral-100 text-neutral-600 inset-ring-neutral-500/20",
