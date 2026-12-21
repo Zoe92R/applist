@@ -37,7 +37,7 @@ Which state to use when something is missing:
 | No applications | EmptyState |
 | Open row with no process steps | Em dash (`EmptyValue`) |
 | Missing value in a cell, About or Applied via | Em dash (`EmptyValue`) |
-| Applications failed to load | Alert with "Try again" (see Error), never the EmptyState |
+| Applications failed to load | Alert with "Try again" (see Error), never the EmptyState: it would look like their data is gone |
 | No filter results | Not in v1, which has no filters. Define its own state when filters are added. |
 
 ## Loading
@@ -88,6 +88,8 @@ Button hovers live in `components/ui/Button/Button.tsx`.
 | --- | --- |
 | Table row | `bg-neutral-50` |
 | Menu item | `bg-neutral-100`, a rounded row inside the menu's `p-1` padding |
+| Star, empty | `star-600` outline with a `star-500/20` fill, no background circle |
+| Star, starred | `star-600` fill, no background circle |
 
 Every hover uses `transition-colors duration-75`.
 

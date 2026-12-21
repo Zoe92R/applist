@@ -28,6 +28,7 @@
   --color-info-100: #e0f2fe;
   --color-info-800: #075985;
   --color-star-500: #f59e0b;
+  --color-star-600: #d97706;
 
   /* next/font sets --font-geist-sans / --font-manrope; the names after them are fallbacks. */
   --font-sans: var(--font-geist-sans, Geist), ui-sans-serif, system-ui, sans-serif;
