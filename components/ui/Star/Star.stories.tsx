@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect, fn, userEvent, within } from "storybook/test";
+import { expect, fireEvent, fn, within } from "storybook/test";
 import { Star } from "@/components/ui/Star/Star";
 
 const meta = {
@@ -36,7 +36,8 @@ export const Default: Story = {
     const canvas = within(canvasElement);
     const star = canvas.getByRole("button", { name: "Favorite Acme" });
     await expect(star).toHaveAttribute("aria-pressed", "false");
-    await userEvent.click(star);
+    // fireEvent doesn't move focus, so the story doesn't open with a focus ring.
+    await fireEvent.click(star);
     await expect(star).toHaveAttribute("aria-pressed", "true");
     await expect(args.onStarredChange).toHaveBeenCalledWith(true);
   },
