@@ -23,6 +23,7 @@ const usage: Record<IconName, string> = {
   "pencil": "Edit steps",
   "trash-2": "Remove step",
   "loader-circle": "Inline loading",
+  "log-out": "Sign out",
   "user": "Avatar with no name or email",
 };
 
