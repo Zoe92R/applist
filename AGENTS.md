@@ -51,9 +51,11 @@ The React Compiler is on (`reactCompiler` in `next.config.ts`). Don't add `useMe
 
 Do authorization checks near the data (Server Components, Server Actions, Route Handlers), not only in Proxy. Proxy is not an authorization boundary.
 
-After changes run `npx tsc --noEmit`, `npm run lint` and `npm run build`. Treat deprecation warnings as a signal to read the matching guide in `node_modules/next/dist/docs/`.
+Treat deprecation warnings as a signal to read the matching guide in `node_modules/next/dist/docs/`.
 
 ## Git
+
+Before committing, run every check: `npx tsc --noEmit`, `npm run lint`, `npx vitest run` and `npm run build`. Run them once, when the work is finished, not after every small change. Fix what fails before asking to commit.
 
 Never commit or push without asking first and getting a specific yes. After a change, leave it uncommitted, say which files changed, and ask. A yes to a fix is not a yes to commit or push it, and a yes to one commit or push doesn't cover the next.
 
@@ -71,7 +73,7 @@ When reviewing or changing UI, read the `design-system/*.md` files that apply to
 - **Color meaning:** `primary-600` means "act" (one primary button per view, links, focus ring), never decoration. Status color only on the status badge and the mobile card's left edge.
 - **Units:** rem for type, spacing and component sizes; px only for 1px borders and rings, focus rings, shadows. Never override the root font-size.
 - **Spacing:** Tailwind default steps from `design-system/spacing.md` (4, 8, 12, 16, 24, 32, 48, 64 px). No arbitrary values like `p-[11px]`. No negative margins (`-ml-0.5`): use uneven padding for optical nudges.
-- **Type** (`design-system/typography.md`): Geist (`font-sans`); Manrope 800 only for the wordmark (`font-display`). Tailwind's size scale only: `text-xs`, `text-sm`, `text-base`, `text-lg`, `text-2xl` (and `text-xl` for the wordmark). Page, modal and section titles use `<Title level>` from `components/ui/Title/Title.tsx`, never a hand-styled heading. Label style is sentence case, never all caps. Form fields use `max-sm:text-base` below 640px.
+- **Type** (`design-system/typography.md`): Geist (`font-sans`); Manrope 800 only for the wordmark (`font-display`). Tailwind's size scale only: `text-xs`, `text-sm`, `text-base`, `text-lg`, `text-2xl` (and `text-xl` for the wordmark and medium modal titles). Page, modal and section titles use `<Title level>` from `components/ui/Title/Title.tsx`, never a hand-styled heading. Label style is sentence case, never all caps. Form fields use `max-sm:text-base` below 640px.
 - **Contrast:** every text pair reaches 4.5:1. Nothing lighter than `neutral-500` for text.
 - **Focus:** `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600` on every interactive element.
 - **Icons:** `lucide-react`, outline, `size-4` or `size-5`. `Icon` is `neutral-600` by default; pass `text-current` when it should match its parent (buttons, links, errors, badges). Icon-only buttons always carry `aria-label`. No emoji.
@@ -79,3 +81,11 @@ When reviewing or changing UI, read the `design-system/*.md` files that apply to
 - **Copy** (`design-system/content.md`): plain, short, sentence-style. Errors say what to do, inline; an error toast is only for failures with no place on screen (`states.md`). Confirmations are past-tense toasts ("Application added").
 - **States** (`design-system/states.md`): every list, table and form has a defined empty, loading and error state before it ships.
 - **Dates:** "Oct 14"; add the year only when it isn't the current year. Use `Intl.DateTimeFormat('en-US', ...)` and `tabular-nums` in columns.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

@@ -82,7 +82,7 @@ function TableStory({ data, loading }: Props) {
     expandable: true,
   });
   return (
-    <div className="mx-auto w-full max-w-5xl p-8">
+    <div className="mx-auto flex min-h-dvh w-full max-w-5xl flex-col px-8 pt-8">
       <Table
         table={table}
         loading={loading}
@@ -104,7 +104,7 @@ const meta = {
   title: "UI/Table",
   component: TableStory,
   tags: ["autodocs"],
-  parameters: { layout: "fullscreen" },
+  parameters: { layout: "fullscreen", docs: { story: { inline: false, height: "640px" } } },
   args: { data: contacts(14) },
 } satisfies Meta<typeof TableStory>;
 export default meta;

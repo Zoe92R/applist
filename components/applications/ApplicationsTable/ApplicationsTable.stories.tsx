@@ -30,7 +30,7 @@ function TableStory({
   const [data, setData] = useState(applications);
   const table = useApplicationsTable({ data, initialPageSize });
   return (
-    <div className="mx-auto w-full max-w-7xl p-8">
+    <div className="mx-auto flex min-h-dvh w-full max-w-7xl flex-col px-8 pt-8">
       <ApplicationsTable
         table={table}
         loading={loading}
@@ -50,7 +50,7 @@ const meta = {
   title: "Applications/ApplicationsTable",
   component: TableStory,
   tags: ["autodocs"],
-  parameters: { layout: "fullscreen" },
+  parameters: { layout: "fullscreen", docs: { story: { inline: false, height: "640px" } } },
   args: { applications: mockApplications, onRetry: fn(), onNewApplication: fn() },
 } satisfies Meta<typeof TableStory>;
 export default meta;
@@ -65,6 +65,16 @@ export const Default: Story = {};
 
 /** 24 rows at 10 per page, to try paging and the page-size select. */
 export const Paginated: Story = { args: { applications: manyApplications(24) } };
+
+/** Two rows: the pagination stays at the bottom of the screen. */
+export const FewRows: Story = {
+  args: { applications: mockApplications.slice(0, 2) },
+  play: async ({ canvasElement }) => {
+    const pagination = within(canvasElement).getByRole("navigation", { name: "Pagination" });
+    await expect(pagination).toHaveTextContent("1–2 of 2");
+    await expect(Math.round(pagination.getBoundingClientRect().bottom)).toBe(window.innerHeight);
+  },
+};
 
 /** Placeholder rows matching the real layout, with `aria-busy` on the table. */
 export const Loading: Story = { args: { loading: true } };

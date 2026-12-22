@@ -5,7 +5,7 @@ export type TitleLevel = "page" | "modal" | "section";
 
 export const titleStyles: Record<TitleLevel, string> = {
   page: "text-2xl font-medium text-neutral-900",
-  modal: "text-lg font-medium text-neutral-900",
+  modal: "text-base font-medium text-neutral-900",
   section: "text-base font-medium text-neutral-900",
 };
 

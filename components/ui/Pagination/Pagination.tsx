@@ -13,9 +13,6 @@ export const DEFAULT_PAGE_SIZE: PageSize = pageSizes[0];
 
 const pageSizeOptions = pageSizes.map((size) => ({ value: String(size), label: String(size) }));
 
-const hasPagination =({ pageIndex, rowCount }: { pageIndex: number; rowCount: number }) =>
-  pageIndex > 0 || rowCount > pageSizes[0];
-
 export type PaginationProps = {
   pageIndex: number;
   pageSize: number;
@@ -33,8 +30,6 @@ export function Pagination({
   onPageSizeChange,
   className = "",
 }: PaginationProps) {
-  if (!hasPagination({ pageIndex, rowCount })) return null;
-
   const pageCount = Math.ceil(rowCount / pageSize);
 
   const from = rowCount === 0 ? 0 : pageIndex * pageSize + 1;

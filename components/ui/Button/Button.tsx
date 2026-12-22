@@ -8,7 +8,7 @@ export type ButtonSize = "default" | "small";
 export const buttonVariants: Record<ButtonVariant, string> = {
   primary: "bg-primary-600 text-white shadow-xs",
   secondary: "bg-primary-50 text-primary-600 aria-expanded:bg-primary-100",
-  tertiary: "text-neutral-700",
+  tertiary: "text-neutral-500",
   link: "gap-1 rounded-sm text-sm font-medium text-primary-600 underline-offset-2",
   icon: "size-9 rounded-lg text-neutral-500",
 };
@@ -16,7 +16,7 @@ export const buttonVariants: Record<ButtonVariant, string> = {
 const hoverVariants: Record<ButtonVariant, string> = {
   primary: "enabled:hover:bg-primary-700",
   secondary: "enabled:hover:bg-primary-100",
-  tertiary: "enabled:hover:bg-neutral-100 enabled:hover:text-neutral-900",
+  tertiary: "enabled:hover:bg-neutral-100 enabled:hover:text-neutral-700",
   link: "enabled:hover:text-primary-700 enabled:hover:underline",
   icon: "enabled:hover:bg-neutral-100 enabled:hover:text-neutral-700",
 };

@@ -43,5 +43,5 @@ export const FirstPage: Story = {};
 
 export const LastPage: Story = { args: { pageIndex: 2, rowCount: 24 } };
 
-/** Everything fits on one page, so nothing renders. */
-export const Hidden: Story = { args: { rowCount: 8 } };
+/** Everything fits on one page: it still shows, with both arrows disabled. */
+export const SinglePage: Story = { args: { rowCount: 2 } };

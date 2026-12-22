@@ -9,15 +9,15 @@ This file is the only place the timings are defined. After changing it, update t
 | What | Enter | Exit |
 | --- | --- | --- |
 | Menu, Select, Tooltip | fade + scale from 95%, 100ms `ease-out` | fade, 75ms `ease-in` |
-| Modal | overlay fade + dialog fade/scale from 95%, 200ms `ease-out` | 150ms `ease-in` |
-| Bottom sheet (mobile) | slide up from below, 250ms `ease-out` | slide down, 200ms `ease-in` |
+| Modal | overlay fade + dialog fade/scale from 95%, 200ms `ease-out` | 100ms `ease-in` |
+| Bottom panel (mobile) | slide up from below, 250ms `ease-out` | slide down, 150ms `ease-in` |
 | Toast | slide down 8px + fade, 200ms `ease-out` | fade, 150ms `ease-in` |
 | Spinner | fade in after a 300ms delay, 100ms `ease-out`, so fast waits show nothing | none, removed at once |
 | Hover colors | `transition-colors duration-75` (75ms, so hover feels instant) | |
 
 ## Principles
 
-- **Small is fast, big is slower.** Small surfaces (menus, tooltips) take 100ms; page-covering ones (modals, sheets) take 200 to 250ms.
+- **Small is fast, big is slower.** Small surfaces (menus, tooltips) take 100ms; page-covering ones (modals, bottom panels) take 200 to 250ms.
 - **Exits are shorter than entrances.** The user already decided to close it, so don't make them wait.
 - **`ease-out` in, `ease-in` out.** Things decelerate into place and accelerate away.
 - **Scale from 95%, never from 0.** Anything more reads as bouncy, which doesn't fit a calm, dense tool.

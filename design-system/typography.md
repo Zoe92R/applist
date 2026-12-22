@@ -24,18 +24,19 @@ Titles always use the `Title` component (`components/ui/Title/Title.tsx`), which
 | Style | Use with | px | Use |
 | --- | --- | --- | --- |
 | Page title | `<Title level="page">` | 24 | One per page |
-| Modal title | `<Title level="modal">` | 18 | Modals (left-aligned) |
-| Section title | `<Title level="section">` | 16 | Empty state, mobile sheet titles, mobile card company name |
+| Modal title | `<Title level="modal">` | 20 / 16 | Modals (left-aligned): 20 in medium modals on desktop; 16 in small modals (confirmations) and on mobile |
+| Modal subtitle | `text-sm font-medium text-neutral-700` | 16 / 14 | Under the modal title: 16 in medium modals on desktop; 14 in small modals and on mobile |
+| Section title | `<Title level="section">` | 16 | Empty state, mobile bottom panel titles, mobile card company name |
 | Body | `text-sm` | 14 | Default UI text, cells, inputs |
 | Body emphasis | `text-sm font-medium text-neutral-900` | 14 | Company name in table rows, buttons, toast messages |
 | Secondary | `text-sm text-neutral-600` | 14 | Role, descriptions, helper text |
 | Small | `text-xs` | 12 | Meta lines, counters, badges, tags |
 | Label | `text-xs font-medium text-neutral-600` | 12 | Column headers, section labels, menu labels |
-| Wordmark | `<Logo>` | 20 | "Applyst" only, in the AppBar and on the sign-in page |
+| Wordmark | `<Logo>` | 20 | "Applyst", in the AppBar and on the sign-in page. The only other 20px text is the medium modal title |
 
 ## Weights
 
-- `font-normal` is the default; `font-medium` for titles, buttons, labels and emphasis.
+- `font-normal` is the default; `font-medium` for titles, modal subtitles, buttons, labels and emphasis.
 - `font-extrabold` only on the wordmark.
 - No bold (`font-bold`) and no italics in the UI.
 

@@ -54,6 +54,55 @@
   }
 }
 
+/* Modal enter/exit (design system motion: 200ms ease-out in, 100ms ease-in out;
+   bottom panel 250ms in, 150ms out). The overlay fade is also the reduced-motion fallback. */
+@theme {
+  --animate-overlay-in: overlay-in 200ms ease-out;
+  --animate-overlay-out: overlay-out 100ms ease-in forwards;
+  --animate-modal-in: modal-in 200ms ease-out;
+  --animate-modal-out: modal-out 100ms ease-in forwards;
+  --animate-bottom-panel-in: bottom-panel-in 250ms ease-out;
+  --animate-bottom-panel-out: bottom-panel-out 150ms ease-in forwards;
+
+  @keyframes overlay-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes overlay-out {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes modal-in {
+    from {
+      opacity: 0;
+      scale: 0.95;
+    }
+  }
+
+  @keyframes modal-out {
+    to {
+      opacity: 0;
+      scale: 0.95;
+    }
+  }
+
+  @keyframes bottom-panel-in {
+    from {
+      translate: 0 100%;
+    }
+  }
+
+  @keyframes bottom-panel-out {
+    to {
+      translate: 0 100%;
+    }
+  }
+}
+
 /* Spinner enter (design system motion: fades in after a delay, so fast waits show nothing).
    The delay comes from SPINNER_DELAY_MS, set inline. Opacity only, so it stays on under reduced motion. */
 @theme {
