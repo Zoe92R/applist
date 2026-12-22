@@ -136,7 +136,11 @@ export function ToastProvider({
   return (
     <ToastContext value={value}>
       {children}
-      <div className="pointer-events-none fixed inset-x-0 top-4 z-50 flex flex-col items-center gap-2">
+      <div
+        aria-live="off"
+        onPointerDown={(event) => event.stopPropagation()}
+        className="pointer-events-none fixed inset-x-0 top-4 z-50 flex flex-col items-center gap-2"
+      >
         {toastsOf(ToastVariant.Error).map((toast) => (
           <Toast
             key={toast.id}

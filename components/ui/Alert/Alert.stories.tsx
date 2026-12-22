@@ -55,9 +55,11 @@ export const WithTitleAndAction: Story = {
 /** Where the short form sits in a modal: above the footer buttons. */
 export const InModalFooter: Story = {
   render: (args) => (
-    <div className="flex flex-col gap-4 rounded-xl bg-white p-6 shadow-xl">
-      <Alert {...args} />
-      <div className="flex justify-end gap-3">
+    <div className="flex flex-col gap-4 rounded-xl bg-white py-6 pr-6 pl-3 shadow-xl">
+      <div className="pl-3">
+        <Alert {...args} />
+      </div>
+      <div className="flex justify-between gap-3">
         <Button variant="tertiary">Cancel</Button>
         <Button>Submit</Button>
       </div>
@@ -98,18 +100,20 @@ function FormDemo() {
     <form
       noValidate
       onSubmit={handleSubmit}
-      className="flex flex-col gap-4 rounded-xl bg-white p-6 shadow-xl"
+      className="flex flex-col gap-4 rounded-xl bg-white py-6 pr-6 pl-3 shadow-xl"
     >
-      <Input
-        label="Company"
-        placeholder="e.g. Acme"
-        value={company}
-        onChange={(event) => setCompany(event.target.value)}
-        readOnly={saving}
-        error={companyError}
-      />
-      {submitFailed && <Alert>{SUBMIT_ERROR}</Alert>}
-      <div className="flex justify-end gap-3">
+      <div className="flex flex-col gap-4 pl-3">
+        <Input
+          label="Company"
+          placeholder="e.g. Acme"
+          value={company}
+          onChange={(event) => setCompany(event.target.value)}
+          readOnly={saving}
+          error={companyError}
+        />
+        {submitFailed && <Alert>{SUBMIT_ERROR}</Alert>}
+      </div>
+      <div className="flex justify-between gap-3">
         <Button variant="tertiary">Cancel</Button>
         <Button type="submit" loading={saving}>
           {saving ? "Saving…" : "Save"}

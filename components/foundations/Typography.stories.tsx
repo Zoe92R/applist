@@ -7,7 +7,7 @@ type Style = { name: string; classes: string; sample: ReactNode; use: string; re
 const styles: Style[] = [
   { name: "Page title", classes: titleStyles.page, sample: "Applications", use: "<Title level=\"page\">. One per page" },
   { name: "Modal title", classes: titleStyles.modal, sample: "Schedule next step", use: "<Title level=\"modal\">. Modals, left-aligned" },
-  { name: "Section title", classes: titleStyles.section, sample: "Nothing here yet", use: "<Title level=\"section\">. Empty state, mobile sheet titles, mobile card company name" },
+  { name: "Section title", classes: titleStyles.section, sample: "Nothing here yet", use: "<Title level=\"section\">. Empty state, mobile bottom panel titles, mobile card company name" },
   { name: "Body", classes: "text-sm", sample: "Paste the job description here. Add any extra details you know.", use: "Default UI text, cells, inputs" },
   { name: "Body emphasis", classes: "text-sm font-medium text-neutral-900", sample: "Acme · Frontend Engineer", use: "Company name in table rows, buttons, toast messages" },
   { name: "Secondary", classes: "text-sm text-neutral-600", sample: "Frontend Engineer", use: "Role, descriptions, helper text" },

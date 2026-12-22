@@ -52,7 +52,7 @@ export function Table<TData>({
 
   return (
     <TableContext value={context}>
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-1 flex-col gap-4">
         <div className="overflow-clip rounded-lg bg-white shadow-xs ring-1 ring-neutral-900/5">
           <div className="overflow-x-auto">
             <table
@@ -113,10 +113,9 @@ export function Table<TData>({
                 ))}
               </thead>
 
-              <tbody>
+              <tbody className="md:**:scroll-mb-16">
                 {loading
-                  ?
-                    Array.from({ length: pageSize }, (_, i) => (
+                  ? Array.from({ length: pageSize }, (_, i) => (
                       <tr key={i}>
                         {visibleColumns.map((column) => (
                           <td key={column.id} className={bodyCell}>
@@ -154,7 +153,10 @@ export function Table<TData>({
                             <tr id={detailRowId(idPrefix, row.id)} className="bg-neutral-50">
                               <td
                                 colSpan={visibleColumns.length}
-                                className={cn("border-b border-neutral-200 px-2", last && "border-b-0")}
+                                className={cn(
+                                  "border-b border-neutral-200 px-2",
+                                  last && "border-b-0",
+                                )}
                               >
                                 {renderExpanded(row)}
                               </td>
@@ -175,6 +177,7 @@ export function Table<TData>({
 
         {!loading && (
           <Pagination
+            className="mt-auto bg-white py-3 md:sticky md:bottom-0"
             pageIndex={pageIndex}
             pageSize={pageSize}
             rowCount={table.getRowCount()}

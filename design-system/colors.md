@@ -17,9 +17,9 @@ Names are `<role>-<step>` using Tailwind's 50-900 numbering (higher = darker). O
 | `neutral-200` | Hairlines: card/table borders, row dividers |
 | `neutral-300` | Input outline, dashed empty-field outline |
 | `neutral-400` | Non-text edges only: checkbox (2.6:1, never text) |
-| `neutral-500` | Placeholders, counters, dimmed text (4.8:1 on white), empty-star outline |
+| `neutral-500` | Tertiary and icon buttons, placeholders, counters, dimmed text (4.8:1 on white), empty-star outline |
 | `neutral-600` | Secondary text, labels, icons (7.5:1) |
-| `neutral-700` | Tag text |
+| `neutral-700` | Tag text, modal subtitle |
 | `neutral-900` | Primary text, titles (17:1) |
 
 ### Primary (indigo): action
@@ -53,7 +53,7 @@ Contrast ratios are against `white` unless noted; recheck them whenever a value 
 ## Rules
 
 - Page background is `white`.
-- Text: `neutral-900` primary, `neutral-600` secondary, `neutral-500` placeholders. Nothing lighter than `neutral-500` for text.
+- Text: `neutral-900` primary, `neutral-600` secondary, `neutral-500` placeholders and tertiary buttons. Nothing lighter than `neutral-500` for text.
 - `primary-600` means "act": one primary button per view, links, focus ring. Don't use indigo for decoration.
 - Status color appears only on the status badge (and the mobile card's left edge). Company names stay neutral.
 - Every text pair must reach 4.5:1 (3:1 for 24px+ text, control borders and focus rings).

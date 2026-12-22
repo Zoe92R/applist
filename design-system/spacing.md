@@ -50,6 +50,9 @@ Every fixed size in the UI is listed here. A size that isn't in this table is of
 | Logo mark, small / medium | `size-9` / `size-10` | 36 / 40 |
 | Primary button minimum width | `min-w-24` | 96 (label swaps don't shift the footer) |
 | Toast width | `w-72` | 288 |
+| Modal width, small / medium | `w-100` / `w-140` | 400 (confirmations) / 560 (forms, the default) |
+| Modal and bottom panel, maximum height | `max-h-9/10` | 90% of the screen |
+| Modal header (mobile) | `min-h-14` | 56 |
 | Empty-state illustration | `h-30 w-40` | 120 × 160 (height × width) |
 | Skeleton bar height | `h-2.5` | 10 |
 | Icon, small (buttons, menus, badges) | `size-4` | 16 |
@@ -61,8 +64,9 @@ Every fixed size in the UI is listed here. A size that isn't in this table is of
 ## Page width and breakpoints
 
 - Content sits in `mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8`.
+- The table page is a flex column at least as tall as the screen, with no bottom padding (`pt-8`, not `py-8`): the pagination sits below the table card, not inside it, and is pushed to the bottom (`mt-auto`), so it stays there even with one row. On `md` and up it sticks to the bottom of the screen on a `bg-white` strip.
 - Below `md` (768px) the table becomes MobileCards and the PageHeader goes compact.
-- Below `sm` (640px) modals become fullscreen or bottom sheets, and dropdowns use MenuMobile.
+- Below `sm` (640px) modals become fullscreen or bottom panels, and dropdowns use MenuMobile.
 
 ## Radius
 

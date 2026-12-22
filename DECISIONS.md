@@ -28,7 +28,7 @@ The **Why** and **Would change** lines are for me to write in my own words. Line
 - **Would change:** _(mine)_
 
 ## UI primitives: Radix UI
-- **Chose:** Radix primitives (checkbox, dropdown, popover, select, tooltip)
+- **Chose:** Radix primitives (checkbox, dialog, dropdown, popover, select, tooltip)
 - **Why:** _(mine)_
 - **Alternatives:** Headless UI, React Aria, a component kit such as shadcn/ui or MUI
 - **Trade-off:** _(draft)_ accessible behavior (focus, keyboard, ARIA) for free, but styling stays our job
