@@ -68,3 +68,10 @@ The **Why** and **Would change** lines are for me to write in my own words. Line
 - **Alternatives:** Testing Library with jsdom only, Cypress or Playwright component tests, no component workbench
 - **Trade-off:** _(draft)_ components are built and tested in isolation against real browsers, at the cost of more tooling and slower setup
 - **Would change:** _(mine)_
+
+## CI: GitHub Actions
+- **Chose:** one GitHub Actions workflow (`.github/workflows/ci.yml`) that runs type check, lint, Storybook/Vitest browser tests and build on every pull request and every push to `main`
+- **Why:** _(mine)_
+- **Alternatives:** CircleCI or GitLab CI, relying only on the host's build check (e.g. Vercel), local pre-commit hooks only
+- **Trade-off:** _(draft)_ lives next to the code and is free for this repo's size; in return, every PR waits on one job that installs Chromium for the browser tests, so it's slower than a lint-only check
+- **Would change:** _(mine)_
